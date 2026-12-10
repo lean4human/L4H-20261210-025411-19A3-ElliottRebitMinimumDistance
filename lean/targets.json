@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025411-19A3-ElliottRebitMinimumDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $X=Y=\\{0,1,2,3\\}$, the target conditional distribution is $P(y\\mid x)=(1-\\delta_{xy})/3$. A rebit strategy produces $\\widetilde P(y\\mid x)=\\operatorname{Tr}(\\rho_x E_y)$ from message states $\\rho_x$ and measurement effects $E_y$. Define its average trace distance by\n$$d(\\rho,E)=\\frac14\\sum_{x\\in X}\\frac12\\sum_{y\\in Y}\\bigl|P(y\\mid x)-\\widetilde P(y\\mid x)\\bigr|.$$\nProve that every rebit strategy has $d(\\rho,E)\\ge 1/12$ and that some rebit strategy achieves $d(\\rho,E)=1/12$.",
+          "title": "Elliott’s conjecture on the minimum average trace distance for rebit exclusion strategies",
+          "value": "The minimum quantifies the strict separation between a rebit and a complex qubit. An average trace distance below $1/12$ rules out a rebit implementation under the task’s resource assumptions."
+        },
+        "zh": {
+          "statement": "设 $X=Y=\\{0,1,2,3\\}$，目标条件分布为 $P(y\\mid x)=(1-\\delta_{xy})/3$。实量子比特策略由消息态 $\\rho_x$ 和测量效应 $E_y$ 产生分布 $\\widetilde P(y\\mid x)=\\operatorname{Tr}(\\rho_x E_y)$。定义平均迹距离\n$$d(\\rho,E)=\\frac14\\sum_{x\\in X}\\frac12\\sum_{y\\in Y}\\bigl|P(y\\mid x)-\\widetilde P(y\\mid x)\\bigr|.$$\n证明每种实量子比特策略都满足 $d(\\rho,E)\\ge 1/12$，且存在一种策略达到 $d(\\rho,E)=1/12$。",
+          "title": "Elliott 排除任务中实量子比特策略的最小平均迹距离猜想",
+          "value": "这个最小值定量刻画了实量子比特与复量子比特之间的严格差距。在题设的资源条件下，平均迹距离低于 $1/12$ 即可排除实量子比特实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas J. Elliott"
+        ],
+        "locator": "arXiv:2505.16523v2. Section IV, PDF p. 5, first robustness paragraph beginning “Though a seemingly rather simple result”. Appendix D, PDF p. 7, Eq. (D1) and the final paragraph beginning “Through a rudimentary search”.",
+        "path": "README.md",
+        "prior_credit": "Elliott proposed the minimum and gave an attaining strategy in Appendix D. The fixed TrureTuring theorem proves the universal lower bound and attainment for the same class of rebit strategies.",
+        "revision": "c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
+        "sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f"
+      },
+      "state": "preparing",
+      "target_digest": "844114723379c3233b74be98a620eebe62d506dd89e092220b2789b3dc0acec7"
+    }
+  }
 }
