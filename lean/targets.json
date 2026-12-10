@@ -24,6 +24,30 @@
           "value": "这个最小值定量刻画了实量子比特与复量子比特之间的严格差距。在题设的资源条件下，平均迹距离低于 $1/12$ 即可排除实量子比特实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The target excludes the diagonal. The strategy class includes mixed or repeated states and zero effects where the full POVM sums to identity. Equality at the lower bound is allowed and required for some strategy.",
+        "correspondence": {
+          "conclusion": "The target states both that one twelfth is a lower bound for every admissible distance and that there is an admissible pair that achieves it.",
+          "correspondence": "The manuscript’s finite alphabets, positive real states and effects, trace probabilities, and weighted sums match the Lean definitions. IsLeast expresses both proof obligations.",
+          "definitions": "Section III.A determines the target distribution. Section II.A and Appendix A determine the input-indexed messages, the four-outcome measurement, and the trace formula.",
+          "hypotheses": "Each round uses a single real two-dimensional message and an independent fixed measurement, with local private randomness absorbed into density matrices and a POVM.",
+          "reviewer": "site-review-4QhGaWgktOjvpdajzMx_LzIluAoh6lCN1YjHi3vNuIk",
+          "scope": "The proposition concerns the fixed four-letter task and the uniform average over inputs. The paper’s channel-noise question and its separate resource questions are outside this proposition.",
+          "source_statement": "Elliott’s Section IV defines the input-averaged trace distance and conjectures optimality. Appendix D gives an attaining construction and explicitly conjectures the value one twelfth."
+        },
+        "dependencies": "The target uses the two stated Mathlib imports. The separately prepared solution cites the fixed TrureTuring theorem, which has the same strategy, distance, and least-element statement after unfolding.",
+        "domains": "Inputs and outcomes have type Fin 4. States and effects are real matrices on Fin 2, and distances and the exact bound are real numbers.",
+        "evidence": {
+          "audit_sha256": "00637e6a51f215a7558e1dde003b6cb645ef2048f8aa4ac9eba6329d89ad5588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71c0b6b5af111ecbda15aa4174be2b4a34e6899eee962908a7974bcf34a0583b"
+        },
+        "nonvacuity": "Appendix D provides a real attaining strategy, and the membership component of IsLeast explicitly calls for a witness of that distance in the frozen Lean goal.",
+        "preparer": "site-publication-c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
+        "reviewer": "site-review-4QhGaWgktOjvpdajzMx_LzIluAoh6lCN1YjHi3vNuIk",
+        "source_sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f",
+        "target_digest": "844114723379c3233b74be98a620eebe62d506dd89e092220b2789b3dc0acec7"
+      },
       "source": {
         "authors": [
           "Thomas J. Elliott"
@@ -34,7 +58,7 @@
         "revision": "c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
         "sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "844114723379c3233b74be98a620eebe62d506dd89e092220b2789b3dc0acec7"
     }
   }
