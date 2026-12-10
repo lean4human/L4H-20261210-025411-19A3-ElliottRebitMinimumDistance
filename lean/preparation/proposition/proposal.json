@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $X=Y=\\{0,1,2,3\\}$, the target conditional distribution is $P(y\\mid x)=(1-\\delta_{xy})/3$.",
+      "id": "target-distribution",
+      "lean_fragment": "noncomputable def elliottTarget (x y : Fin 4) : ℝ :=\n  if x = y then 0 else 1 / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice sends a single rebit to Bob in each round. For each input $x$, the state $\\rho_x$ is a real symmetric positive semidefinite $2\\times2$ matrix with $\\operatorname{Tr}(\\rho_x)=1$.",
+      "id": "message-states",
+      "lean_fragment": "def elliottIsRebitStrategy (ρ E : Fin 4 → Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (∀ x, (ρ x).PosSemidef ∧ (ρ x).trace = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bob uses a single four-outcome POVM. Each effect $E_y$ is a real symmetric positive semidefinite $2\\times2$ matrix and $\\sum_{y\\in Y} E_y=I_2$.",
+      "id": "measurement-effects",
+      "lean_fragment": "    (∀ y, (E y).PosSemidef) ∧ ∑ y, E y = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Private randomization is allowed. The players have no shared randomness or correlations between rounds.",
+      "id": "independent-strategy",
+      "lean_fragment": "elliottIsRebitStrategy (ρ E : Fin 4 → Matrix (Fin 2) (Fin 2) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rebit strategy produces $\\widetilde P(y\\mid x)=\\operatorname{Tr}(\\rho_x E_y)$ from message states $\\rho_x$ and measurement effects $E_y$.",
+      "id": "born-rule",
+      "lean_fragment": "((ρ x) * (E y)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d(\\rho,E)=\\frac14\\sum_{x\\in X}\\frac12\\sum_{y\\in Y}\\bigl|P(y\\mid x)-\\widetilde P(y\\mid x)\\bigr|.$$",
+      "id": "average-trace-distance",
+      "lean_fragment": "  (1 / 4) * ∑ x, (1 / 2) * ∑ y,\n    |elliottTarget x y - ((ρ x) * (E y)).trace|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every rebit strategy has $d(\\rho,E)\\ge 1/12$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "  IsLeast\n    {d : ℝ | ∃ ρ E, elliottIsRebitStrategy ρ E ∧ d = elliottDist ρ E}\n    (1 / 12)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some rebit strategy achieves $d(\\rho,E)=1/12$",
+      "id": "attainment",
+      "lean_fragment": "  IsLeast\n    {d : ℝ | ∃ ρ E, elliottIsRebitStrategy ρ E ∧ d = elliottDist ρ E}\n    (1 / 12)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the universal lower bound and its attainment through the least element of the attainable distances. The proof handoff cites the fixed TrureTuring theorem of that same statement.",
+      "credit": "Thomas J. Elliott proposed optimality and constructed a strategy at one twelfth in the 2025 paper. TrureTuring formalized the full least-distance result in D5.S3.QuantumBounds.RebitExclusionDistance.result.",
+      "motivation": "The exact minimum quantifies how well one rebit can approximate Elliott’s four-letter exclusion task under the paper’s communication assumptions.",
+      "statement": "For $X=Y=\\{0,1,2,3\\}$, the target conditional distribution is $P(y\\mid x)=(1-\\delta_{xy})/3$. A rebit strategy produces $\\widetilde P(y\\mid x)=\\operatorname{Tr}(\\rho_x E_y)$ from message states $\\rho_x$ and measurement effects $E_y$. Define its average trace distance by\n$$d(\\rho,E)=\\frac14\\sum_{x\\in X}\\frac12\\sum_{y\\in Y}\\bigl|P(y\\mid x)-\\widetilde P(y\\mid x)\\bigr|.$$\nProve that every rebit strategy has $d(\\rho,E)\\ge 1/12$ and that some rebit strategy achieves $d(\\rho,E)=1/12$.",
+      "title": "Elliott’s conjecture on the minimum average trace distance for rebit exclusion strategies"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标以可达距离集合的最小元同时表达全称下界与等号可达。证明交接引用覆盖同一命题的 TrureTuring 固定声明。",
+      "credit": "Thomas J. Elliott 在 2025 年论文提出最优性猜想，并在附录 D 构造达到十二分之一的策略。TrureTuring 给出了完整最小距离命题的形式化证明。",
+      "motivation": "精确最小值量化了在论文的通信资源限制下，一个实量子比特对四元素排除任务的逼近能力。",
+      "statement": "设 $X=Y=\\{0,1,2,3\\}$，目标条件分布为 $P(y\\mid x)=(1-\\delta_{xy})/3$。实量子比特策略由消息态 $\\rho_x$ 和测量效应 $E_y$ 产生分布 $\\widetilde P(y\\mid x)=\\operatorname{Tr}(\\rho_x E_y)$。定义平均迹距离\n$$d(\\rho,E)=\\frac14\\sum_{x\\in X}\\frac12\\sum_{y\\in Y}\\bigl|P(y\\mid x)-\\widetilde P(y\\mid x)\\bigr|.$$\n证明每种实量子比特策略都满足 $d(\\rho,E)\\ge 1/12$，且存在一种策略达到 $d(\\rho,E)=1/12$。",
+      "title": "Elliott 排除任务中实量子比特策略的最小平均迹距离猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025411-19A3-ElliottRebitMinimumDistance",
+  "review_scope": {
+    "boundary_cases": "The target excludes the diagonal. The strategy class includes mixed or repeated states and zero effects where the full POVM sums to identity. Equality at the lower bound is allowed and required for some strategy.",
+    "correspondence": {
+      "conclusion": "The target states both that one twelfth is a lower bound for every admissible distance and that there is an admissible pair that achieves it.",
+      "correspondence": "The manuscript’s finite alphabets, positive real states and effects, trace probabilities, and weighted sums match the Lean definitions. IsLeast expresses both proof obligations.",
+      "definitions": "Section III.A determines the target distribution. Section II.A and Appendix A determine the input-indexed messages, the four-outcome measurement, and the trace formula.",
+      "hypotheses": "Each round uses a single real two-dimensional message and an independent fixed measurement, with local private randomness absorbed into density matrices and a POVM.",
+      "reviewer": "site-review-4QhGaWgktOjvpdajzMx_LzIluAoh6lCN1YjHi3vNuIk",
+      "scope": "The proposition concerns the fixed four-letter task and the uniform average over inputs. The paper’s channel-noise question and its separate resource questions are outside this proposition.",
+      "source_statement": "Elliott’s Section IV defines the input-averaged trace distance and conjectures optimality. Appendix D gives an attaining construction and explicitly conjectures the value one twelfth."
+    },
+    "dependencies": "The target uses the two stated Mathlib imports. The separately prepared solution cites the fixed TrureTuring theorem, which has the same strategy, distance, and least-element statement after unfolding.",
+    "domains": "Inputs and outcomes have type Fin 4. States and effects are real matrices on Fin 2, and distances and the exact bound are real numbers.",
+    "nonvacuity": "Appendix D provides a real attaining strategy, and the membership component of IsLeast explicitly calls for a witness of that distance in the frozen Lean goal.",
+    "preparer": "site-publication-c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
+    "reviewer": "site-review-4QhGaWgktOjvpdajzMx_LzIluAoh6lCN1YjHi3vNuIk",
+    "source_sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f",
+    "target_digest": "844114723379c3233b74be98a620eebe62d506dd89e092220b2789b3dc0acec7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas J. Elliott"
+    ],
+    "locator": "arXiv:2505.16523v2. Section IV, PDF p. 5, first robustness paragraph beginning “Though a seemingly rather simple result”. Appendix D, PDF p. 7, Eq. (D1) and the final paragraph beginning “Through a rudimentary search”.",
+    "path": "README.md",
+    "prior_credit": "Elliott proposed the minimum and gave an attaining strategy in Appendix D. The fixed TrureTuring theorem proves the universal lower bound and attainment for the same class of rebit strategies.",
+    "revision": "c1a05a9bf42bf8013f79b3eaf614f389f0e39db7",
+    "sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f"
+  },
+  "source_digest": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f",
+  "sources": {
+    "README.md": {
+      "sha256": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Algebra.Order.Star.Real\n\nopen scoped BigOperators\n\nnoncomputable def elliottTarget (x y : Fin 4) : ℝ :=\n  if x = y then 0 else 1 / 3\n\ndef elliottIsRebitStrategy (ρ E : Fin 4 → Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (∀ x, (ρ x).PosSemidef ∧ (ρ x).trace = 1) ∧\n    (∀ y, (E y).PosSemidef) ∧ ∑ y, E y = 1\n\nnoncomputable def elliottDist (ρ E : Fin 4 → Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=\n  (1 / 4) * ∑ x, (1 / 2) * ∑ y,\n    |elliottTarget x y - ((ρ x) * (E y)).trace|\n\ndef wishpool_target_prop : Prop :=\n  IsLeast\n    {d : ℝ | ∃ ρ E, elliottIsRebitStrategy ρ E ∧ d = elliottDist ρ E}\n    (1 / 12)\n",
+    "state": "preparing",
+    "target_digest": "844114723379c3233b74be98a620eebe62d506dd89e092220b2789b3dc0acec7"
+  },
+  "target_id": "proposition"
+}

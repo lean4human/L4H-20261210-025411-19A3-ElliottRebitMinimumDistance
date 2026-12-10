@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every input row has one zero and three entries equal to one third, so each row has total mass one.",
+      "clause": "target-distribution",
+      "conclusion": "The diagonal probability is zero and each of the three other probabilities is the real number one third.",
+      "definitions": "Fin 4 models the four labels 0 through 3. Equality of its elements gives the Kronecker-delta case split.",
+      "dependencies": "The definition uses finite-index equality and real division for the prescribed numerical values.",
+      "hypotheses": "The input and output alphabets share their labels, so equality in the conditional distribution is well defined.",
+      "nonvacuity": "All sixteen pairs are present. In every row the excluded label and the three admissible labels occur.",
+      "quantifiers": "The target is defined for each ordered input and output pair in the same four-element alphabet.",
+      "scope_and_credit": "Elliott sets these alphabets and this target in arXiv:2505.16523v2, PDF p. 3, Section III.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero state. Both rank-one and mixed density operators are allowed, and states may repeat.",
+      "clause": "message-states",
+      "conclusion": "The first conjunct of elliottIsRebitStrategy tests the domain of Alice’s preparations at all four inputs.",
+      "definitions": "Matrix Fin 2 Fin 2 ℝ gives real two-dimensional operators. PosSemidef includes the Hermitian condition, which over the reals is symmetry.",
+      "dependencies": "Mathlib supplies Matrix.PosSemidef and Matrix.trace, with the usual real star operation.",
+      "hypotheses": "Each state is positive semidefinite with trace one, using the density-operator conditions of Appendix A.",
+      "nonvacuity": "A rank-one projector onto a real basis vector is a valid state. Appendix D uses repeated real rank-one states.",
+      "quantifiers": "The state condition quantifies over every input x in Fin 4 in each strategy.",
+      "scope_and_credit": "The density-operator axioms are on PDF pp. 5–6, Appendix A. Section II.A identifies ρ_x as the message for input x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed for outcomes of zero probability. Degenerate effects and classical post-processing are compatible with these conditions.",
+      "clause": "measurement-effects",
+      "conclusion": "The second and third conjuncts impose exactly a normalized four-outcome real POVM for Bob.",
+      "definitions": "Each effect has the real two-by-two matrix type. PosSemidef gives symmetry and positivity, and the matrix unit is the identity.",
+      "dependencies": "Finite matrix sums and the identity come from Mathlib. The matrix type fixes the size of the identity at two.",
+      "hypotheses": "The sum over all outcomes is the identity and each summand satisfies the positive semidefinite condition.",
+      "nonvacuity": "The four effects may all equal the identity divided by four. Appendix D also supplies a valid measurement with four reported outcomes.",
+      "quantifiers": "One family E is used for the strategy. Its positivity condition ranges over every y in the four-element output alphabet.",
+      "scope_and_credit": "Elliott specifies positive measurement operators summing to identity in Appendix A and uses a post-processed measurement in Appendix D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A private choice of probability zero or one is allowed. A mixture indexed by a common random seed falls outside the resource model.",
+      "clause": "independent-strategy",
+      "conclusion": "The modeled distribution factors through just the communicated rebit. Averaging independent private choices preserves this representation by linearity.",
+      "definitions": "Alice’s private choices average to a mixed density matrix at each input. Bob’s independent choices and output relabeling average into one POVM.",
+      "dependencies": "Closure under private mixing uses convexity of the state and POVM conditions and linearity of the Born rule.",
+      "hypotheses": "The source uses one-way communication and resolves rounds independently without shared randomness. The preparation and measurement depend on their respective labels.",
+      "nonvacuity": "Fixed preparation and measurement are legal single-round strategies, and the source’s attaining strategy uses Bob’s private randomization.",
+      "quantifiers": "One pair of families determines a single-round strategy. The effect family is fixed across all of Alice’s inputs.",
+      "scope_and_credit": "Elliott states the resource assumptions in PDF p. 2, Section II.A. Appendix D uses Bob’s private post-processing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect yields zero assigned probability. Summing over all outcomes gives the trace of the unit-trace state.",
+      "clause": "born-rule",
+      "conclusion": "The trace expression is the realized term subtracted from elliottTarget x y in the distance.",
+      "definitions": "The Lean expression takes the trace after matrix multiplication in the same order as the displayed Born-rule formula.",
+      "dependencies": "The formula uses matrix multiplication and trace from Mathlib. No normalization factor enters the Born rule.",
+      "hypotheses": "The matrices come from the state and POVM families of the same admissible strategy.",
+      "nonvacuity": "The normalized real states and POVM of Appendix D give admissible conditional rows through this trace expression.",
+      "quantifiers": "For every input x and outcome y, the realized conditional probability uses that input’s state and that outcome’s effect.",
+      "scope_and_credit": "This is the Born rule in Elliott’s Appendix A, with the x-indexed preparation specified by Section II.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exact row contributes zero. An erroneous row contributes one fourth of its own trace distance to the mean.",
+      "clause": "average-trace-distance",
+      "conclusion": "The factors one fourth and one half have the same placement and real interpretation in the frozen formula and Lean.",
+      "definitions": "The half sum of absolute probability differences is the per-input trace distance for the classical distributions.",
+      "dependencies": "Finite sums, real absolute value, and the target and Born-rule expressions suffice to define this distance.",
+      "hypotheses": "The prescribed mean is uniform over four inputs, with absolute values of individual outcome discrepancies.",
+      "nonvacuity": "Appendix D constructs a strategy matching three rows and reusing the row for input 2 at input 3, giving an average of one twelfth.",
+      "quantifiers": "The outer sum ranges over every input. Each inner sum ranges over every outcome at the chosen input.",
+      "scope_and_credit": "Elliott writes the average in PDF p. 5, Section IV, and again in PDF p. 7, Appendix D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality permits equality and rules out every smaller attained distance, including distance zero.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The lower-bound component of IsLeast gives one twelfth less than or equal to each distance, matching the displayed inequality.",
+      "definitions": "The set consists of the exact real distances realized by pairs satisfying elliottIsRebitStrategy.",
+      "dependencies": "IsLeast uses the real order and the attainable-distance set. The fixed TrureTuring theorem supplies the universal inequality.",
+      "hypotheses": "A pair enters the set through the state and POVM conditions. Its distance is the uniform mean in elliottDist.",
+      "nonvacuity": "Attainability follows independently from Appendix D, and the target explicitly requires membership at one twelfth.",
+      "quantifiers": "The order component of IsLeast quantifies over every attainable real distance and hence over all admissible pairs of families.",
+      "scope_and_credit": "Elliott conjectures optimality in Section IV and the end of Appendix D. The fixed TrureTuring result proves this lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement allows repeated input states, as used by the Appendix D construction for inputs 2 and 3.",
+      "clause": "attainment",
+      "conclusion": "The specified least value is itself attained. The Lean equality puts one twelfth on the left, which is equivalent by symmetry.",
+      "definitions": "Membership at one twelfth unfolds to elliottIsRebitStrategy for the witness pair and equality with elliottDist.",
+      "dependencies": "Set membership for IsLeast uses the existential witnesses of the set expression. The fixed upstream result supplies this component.",
+      "hypotheses": "The witness is subject to precisely the same rebit and POVM hypotheses as the universal lower bound.",
+      "nonvacuity": "Equation (D1) and the stated measurement and private post-processing in Appendix D supply an attaining strategy.",
+      "quantifiers": "The membership component of IsLeast supplies one pair of admissible state and effect families as existential witnesses.",
+      "scope_and_credit": "Elliott gives attainment in Appendix D. TrureTuring includes a formal witness in result at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71c0b6b5af111ecbda15aa4174be2b4a34e6899eee962908a7974bcf34a0583b",
+  "repository": "lean4human/L4H-20261210-025411-19A3-ElliottRebitMinimumDistance",
+  "reviewer_operation": "site-review-4QhGaWgktOjvpdajzMx_LzIluAoh6lCN1YjHi3vNuIk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the four-letter exclusion distribution of Section III.A, the one-way independent-round model of Section II.A, and the real density, POVM, and Born-rule conditions of Appendix A. Section IV and Appendix D specify the uniform average distance and the conjectured exact minimum. The two order obligations of IsLeast include the attaining strategy in Appendix D and the bound for every admissible strategy. Elliott proposed the bound and constructed the witness, and the fixed TrureTuring declaration proves their conjunction.",
+  "source_digest": "df83d13d0c1b59899ba8b3f062eae5a3cf0ad8b3ccb93e96f8f92ba8a95ee99f",
+  "target_id": "proposition"
+}
